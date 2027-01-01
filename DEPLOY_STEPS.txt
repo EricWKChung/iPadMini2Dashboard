@@ -1,12 +1,11 @@
-高雄生活看板－iPad mini 2 橫向一屏版
+高雄生活看板－iPad mini 2 橫向一屏版（第四版天氣上移修正版）
 
-GitHub Pages 部署步驟
+GitHub Pages 更新步驟
 1. 解壓縮 ZIP。
-2. 將 index.html、README.md、DEPLOY_STEPS.txt、.nojekyll 上傳至 Repository 根目錄。
-3. GitHub → Repository → Settings → Pages。
-4. Source 選擇 Deploy from a branch。
-5. Branch 選 main，資料夾選 /(root)，按 Save。
-6. 等待部署完成，使用 iPad Safari 開啟 GitHub Pages 網址。
-7. Safari 分享 → 加入主畫面，建議橫向顯示及鎖定螢幕方向。
+2. 將 index.html、README.md、DEPLOY_STEPS.txt、.nojekyll 上傳至原 GitHub Repository 根目錄，並覆蓋舊檔。
+3. 到 GitHub → Repository → Settings → Pages，確認 Branch 為 main、資料夾為 /(root)。
+4. 等待 GitHub Pages 部署完成。
+5. iPad 開啟網址，建議在網址後加上 ?v=4-weather-up，避免舊快取。
+6. Safari 分享 → 加入主畫面，並以橫向方式開啟。
 
-注意：農曆節氣及天氣需要網路。此版以 iPad mini 2 橫向單頁顯示設計；若 Safari 工具列佔用較多高度，請加入主畫面模式開啟。
+本次修改：今日天氣區塊上移 64 CSS px，並避免天氣區塊被 Flexbox 壓縮。保留第四版其餘功能與版面。
