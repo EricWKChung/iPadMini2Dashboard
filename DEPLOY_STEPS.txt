@@ -1,16 +1,17 @@
-高雄生活看板｜iPad mini 2 橫向滿版版
+高雄生活看板－GitHub Pages 上傳步驟
 
 1. 解壓縮 ZIP。
-2. 將 index.html、README.md、DEPLOY_STEPS.txt、.nojekyll 上傳到 GitHub Repository 根目錄。
-3. GitHub Repository → Settings → Pages。
-4. Build and deployment 選 Deploy from a branch。
-5. Branch 選 main，資料夾選 /(root)，按 Save。
-6. 等待 GitHub Pages 部署完成，使用 https://帳號.github.io/Repository名稱/ 開啟。
-7. iPad mini 2 連上網路，以橫向方式開啟 Safari 網址，再選分享 → 加入主畫面。
+2. 在 GitHub 建立 Public Repository，例如 kaohsiung-dashboard。
+3. 將 index.html、README.md、DEPLOY_STEPS.txt、.nojekyll 上傳到 Repository 根目錄。
+   注意：不要只上傳 ZIP，必須先解壓縮再上傳裡面的檔案。
+4. 開啟 Repository 的 Settings → Pages。
+5. Source 選 Deploy from a branch。
+6. Branch 選 main，資料夾選 /(root)，按 Save。
+7. 等待 GitHub Pages 部署完成，複製顯示的網站網址。
+8. 在 iPad mini 2 的 Safari 開啟網址，再選「分享」→「加入主畫面」。
 
-版面說明：
-- 以 iPad mini 2 橫向畫面為主要設計目標，所有資訊收納在單一螢幕，不需要上下捲動。
-- 若裝置直向使用，會提示旋轉為橫向，避免內容被縮得過小。
-- 時鐘每秒更新；天氣每 30 分鐘更新，亦可按重新整理。
-- 農曆／節氣及天氣資料需要網路連線。
-- iPad 建議關閉自動鎖定，並開啟「設定 → 顯示與亮度 → 自動鎖定」中的較長時間或永不（若可選）。
+預期網址格式：
+https://你的GitHub帳號.github.io/kaohsiung-dashboard/
+
+本頁需連網取得 Open-Meteo 天氣資料及載入農曆／節氣函式庫。
+建議 iPad mini 2 橫向顯示，並連接電源長時間使用。
