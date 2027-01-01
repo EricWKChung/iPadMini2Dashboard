@@ -52,7 +52,7 @@ body.theme6 .scene:before { background:radial-gradient(ellipse at 83% 10%,rgba(2
 .top-dot { display:inline-block; width:8px; height:8px; border-radius:50%; margin-right:7px; background:#8EE3B8; box-shadow:0 0 9px rgba(142,227,184,.65); vertical-align:1px; }
 .main { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); grid-column-gap:13px; min-width:0; min-height:0; overflow:hidden; }
 .panel { min-width:0; min-height:0; height:100%; border:1px solid rgba(255,255,255,.30); border-radius:19px; background:rgba(4,15,28,.94); box-shadow:0 10px 26px rgba(0,0,0,.25); overflow:hidden; }
-.left-panel { display:flex; flex-direction:column; justify-content:flex-start; padding:15px 18px 13px; }
+.left-panel { display:flex; flex-direction:column; justify-content:space-between; padding:15px 18px 13px; }
 .section-label { font-size:15px; font-weight:800; color:#E4EDF7; letter-spacing:.06em; }
 .clock-line { display:flex; align-items:flex-end; margin-top:5px; white-space:nowrap; }
 .clock-period { font-size:21px; font-weight:800; color:#FFE09A; padding-bottom:7px; margin-right:9px; }
@@ -63,7 +63,7 @@ body.theme6 .scene:before { background:radial-gradient(ellipse at 83% 10%,rgba(2
 .info-pill { display:inline-block; margin:0 7px 4px 0; padding:5px 9px; border-radius:9px; border:1px solid rgba(255,255,255,.24); background:rgba(255,255,255,.09); color:#F2F6FC; font-size:14px; font-weight:700; line-height:1.25; white-space:nowrap; }
 .info-pill strong { color:#FFE09A; font-weight:800; }
 .split-line { height:1px; flex:0 0 1px; background:rgba(230,240,250,.24); margin:7px 0 9px; }
-.weather-block { display:flex; flex-direction:column; min-height:0; margin-top:14px; }
+.weather-block { display:flex; flex-direction:column; min-height:0; }
 .weather-title { display:flex; align-items:center; justify-content:space-between; min-height:34px; }
 .weather-title-text { font-size:17px; font-weight:800; color:#FFF; }
 .weather-place { font-size:13px; color:#D5E1EC; margin-top:2px; }
@@ -83,7 +83,6 @@ body.theme6 .scene:before { background:radial-gradient(ellipse at 83% 10%,rgba(2
 .metric-unit { font-size:12px; font-weight:700; color:#D8E4EF; margin-left:2px; }
 .weather-foot { display:flex; justify-content:space-between; align-items:center; margin-top:7px; font-size:12px; line-height:1.2; color:#D3DFEA; white-space:nowrap; }
 .weather-status { min-width:0; padding-right:8px; overflow:hidden; text-overflow:ellipsis; }
-.weather-foot #sunriseSunset { display:none; }
 .right-panel { display:flex; flex-direction:column; padding:14px 16px 12px; }
 .calendar-head { display:flex; justify-content:space-between; align-items:center; min-height:30px; margin-bottom:5px; }
 .calendar-title { font-size:18px; font-weight:850; color:#FFF; }
@@ -117,7 +116,6 @@ body.theme6 .scene:before { background:radial-gradient(ellipse at 83% 10%,rgba(2
   .wrap { grid-template-rows:29px minmax(0,1fr) 17px; padding:6px 10px 4px; }
   .main { grid-column-gap:9px; }
   .left-panel { padding:10px 13px 9px; }
-  .weather-block { margin-top:9px; }
   .right-panel { padding:9px 12px 8px; }
   .clock-time { font-size:66px; }
   .clock-period { font-size:18px; padding-bottom:5px; }
@@ -213,7 +211,7 @@ body.theme6 .scene:before { background:radial-gradient(ellipse at 83% 10%,rgba(2
         </div>
         <div class="weather-foot">
           <div class="weather-status" id="weatherUpdated">天氣資料載入中…</div>
-          <div id="sunriseSunset" aria-label="日出日落時間">日出 --:--・日落 --:--</div>
+          <div id="sunriseSunset">日出 --:--・日落 --:--</div>
         </div>
       </div>
     </section>
