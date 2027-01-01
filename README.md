@@ -1,31 +1,34 @@
-# 高雄生活看板｜iPad mini 2 橫向一屏版（間距修正版）
+# 高雄生活看板（iPad mini 2 橫向一屏版）
 
-本套件可部署至 GitHub Pages，主要設計目標為 iPad mini 2（iOS 12.5.8）橫向顯示。
+本套件以 iPad mini 2 橫向顯示為目標，重新採用固定視窗上下左右定位，避免舊版 iOS Safari 對 `100vh` 的高度計算差異造成頁面超出螢幕。
 
-## 本次修正
-
-- 修正左側時間區與今日天氣區之間過大的空白。
-- 左側資訊改為由上而下緊湊排列，不再使用 `justify-content: space-between` 將兩個區塊推向上下兩端。
-- 時間與天氣之間改採固定小間距；較矮的可視高度另有較小間距設定。
-- 保留高對比深色卡片、繁體中文、時鐘、國曆、農曆、節氣、天氣指標及月曆。
-- 日出／日落時間保留在右側資訊卡，左側不再重複顯示，減少資訊重複。
-- 頁面仍採單一視窗高度並關閉頁面捲動。
+## 功能
+- 台灣時間（GMT+8、12 小時制、秒數）
+- 國曆日期、星期、農曆、二十四節氣
+- 高雄市三民區天氣：目前溫度、體感溫度、今日高低溫、降雨機率、濕度、風速、日出日落
+- 月曆及今日標示
+- 每日七種背景色系輪替
+- 橫向單頁配置，頁面及卡片不提供垂直捲動
 
 ## 上傳 GitHub Pages
-
 1. 解壓縮 ZIP。
-2. 將 `index.html`、`README.md`、`DEPLOY_STEPS.txt` 與 `.nojekyll` 上傳至既有 Repository 根目錄。
-3. 覆蓋舊版 `index.html` 並提交變更。
-4. 等待 GitHub Pages 部署完成。
-5. iPad Safari 重新載入網址。建議網址尾端加上 `?v=5`，例如 `https://帳號.github.io/Repository/?v=5`，以避開舊快取。
-6. 使用「加入主畫面」開啟，並以橫向使用。
+2. 將 `index.html`、`README.md`、`DEPLOY_STEPS.txt`、`.nojekyll` 上傳到 GitHub Repository 根目錄。
+3. GitHub Repository → Settings → Pages。
+4. Source 選擇 `Deploy from a branch`，Branch 選 `main`，資料夾選 `/(root)`，按 Save。
+5. 等待 GitHub Pages 部署完成，再用 iPad Safari 開啟網址。
+6. Safari 分享 → 加入主畫面。若從 Safari 分頁使用，請先收合工具列或加入主畫面，以取得較大的顯示空間。
 
-## 資料來源與連線
+## iPad 設定
+- 建議橫向使用，螢幕方向鎖定為橫向。
+- 建議加入主畫面後啟動，顯示區域較完整。
+- iPad 保持網路連線，才能載入農曆函式庫及天氣預報。
+- 可將自動鎖定調整為適合看板使用的時間，並接上電源。
 
-- 天氣：Open-Meteo Forecast API（高雄三民區區域代表座標，非街道級測站）。
-- 農曆與節氣：lunar-javascript CDN。
-- 須有網路連線才能載入天氣及日曆函式庫。
+## 相容性與資料說明
+- 使用原生 HTML/CSS/JavaScript，未使用 React 等前端框架。
+- 農曆/節氣由 CDN 載入 `lunar-javascript`。
+- 天氣由 Open-Meteo API 提供，座標為高雄三民區代表位置（區域預報，不是街道級測站）。
+- 需要網路連線；若 CDN 或天氣服務暫時無法連線，對應欄位會顯示資料暫缺/錯誤訊息。
 
-## 相容性注意
-
-此版本以舊版 iOS Safari 可使用的 HTML/CSS/JavaScript 寫法為目標；尚未在實體 iPad mini 2 上完成驗收。iOS Safari 的工具列、主畫面模式及縮放設定可能影響實際可視高度，部署後請以該裝置的橫向畫面確認。
+## 顯示尺寸
+iPad mini 2 的橫向邏輯解析度通常約為 1024 × 768 CSS px（實際可視高度會因 Safari 工具列或加入主畫面模式而變動）。本版以橫向固定視窗及較緊湊雙欄版面配置，並針對較矮的可視高度提供額外壓縮規則。不同瀏覽方式仍可能略有差異，請優先使用「加入主畫面」模式。
