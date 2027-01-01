@@ -1,0 +1,17 @@
+高雄生活看板－GitHub Pages 上傳步驟
+
+1. 解壓縮 ZIP。
+2. 在 GitHub 建立 Public Repository，例如 kaohsiung-dashboard。
+3. 將 index.html、README.md、DEPLOY_STEPS.txt、.nojekyll 上傳到 Repository 根目錄。
+   注意：不要只上傳 ZIP，必須先解壓縮再上傳裡面的檔案。
+4. 開啟 Repository 的 Settings → Pages。
+5. Source 選 Deploy from a branch。
+6. Branch 選 main，資料夾選 /(root)，按 Save。
+7. 等待 GitHub Pages 部署完成，複製顯示的網站網址。
+8. 在 iPad mini 2 的 Safari 開啟網址，再選「分享」→「加入主畫面」。
+
+預期網址格式：
+https://你的GitHub帳號.github.io/kaohsiung-dashboard/
+
+本頁需連網取得 Open-Meteo 天氣資料及載入農曆／節氣函式庫。
+建議 iPad mini 2 橫向顯示，並連接電源長時間使用。
