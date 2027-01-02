@@ -1,531 +1,667 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="高雄生活看板">
-<meta name="theme-color" content="#102437">
-<meta name="format-detection" content="telephone=no">
-<title>高雄生活看板</title>
-<style>
-  * { box-sizing: border-box; }
-  html, body { margin:0; width:100%; min-height:100%; }
-  html { background:#102437; }
-  body {
-    min-height:100vh;
-    color:#F7FAFF;
-    font-family:-apple-system, BlinkMacSystemFont, "PingFang TC", "Heiti TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
-    background:#102437;
-    -webkit-font-smoothing:antialiased;
-    text-rendering:optimizeLegibility;
-  }
-  .scene { position:fixed; top:0; right:0; bottom:0; left:0; z-index:-2; overflow:hidden; background:#102437; }
-  .scene:before, .scene:after { content:""; position:absolute; top:0; right:0; bottom:0; left:0; pointer-events:none; }
-  .scene:before { opacity:1; }
-  .scene:after { background:linear-gradient(115deg,rgba(3,12,23,.50),rgba(3,12,23,.26) 45%,rgba(3,12,23,.64)); }
-  body.theme0 .scene { background:linear-gradient(145deg,#143C55 0%,#1C5363 46%,#182A45 100%); }
-  body.theme0 .scene:before { background:radial-gradient(ellipse at 78% 12%,rgba(255,196,119,.40),transparent 28%),radial-gradient(ellipse at 10% 90%,rgba(52,145,169,.42),transparent 36%); }
-  body.theme1 .scene { background:linear-gradient(145deg,#23423F 0%,#315E55 48%,#172F45 100%); }
-  body.theme1 .scene:before { background:radial-gradient(ellipse at 80% 12%,rgba(252,215,153,.35),transparent 27%),radial-gradient(ellipse at 12% 85%,rgba(117,167,125,.38),transparent 38%); }
-  body.theme2 .scene { background:linear-gradient(145deg,#25365B 0%,#3A4C76 48%,#172B45 100%); }
-  body.theme2 .scene:before { background:radial-gradient(ellipse at 82% 15%,rgba(184,173,228,.38),transparent 27%),radial-gradient(ellipse at 8% 88%,rgba(67,133,185,.42),transparent 40%); }
-  body.theme3 .scene { background:linear-gradient(145deg,#503A38 0%,#765448 48%,#24384A 100%); }
-  body.theme3 .scene:before { background:radial-gradient(ellipse at 80% 12%,rgba(255,185,111,.42),transparent 28%),radial-gradient(ellipse at 12% 88%,rgba(179,111,86,.38),transparent 38%); }
-  body.theme4 .scene { background:linear-gradient(145deg,#153B48 0%,#1E6063 48%,#172F47 100%); }
-  body.theme4 .scene:before { background:radial-gradient(ellipse at 83% 10%,rgba(162,222,211,.38),transparent 27%),radial-gradient(ellipse at 9% 88%,rgba(48,145,144,.40),transparent 40%); }
-  body.theme5 .scene { background:linear-gradient(145deg,#453B5A 0%,#615079 48%,#1A3048 100%); }
-  body.theme5 .scene:before { background:radial-gradient(ellipse at 82% 13%,rgba(232,185,218,.35),transparent 27%),radial-gradient(ellipse at 12% 87%,rgba(113,122,188,.42),transparent 38%); }
-  body.theme6 .scene { background:linear-gradient(145deg,#3A493E 0%,#52674D 48%,#1B3445 100%); }
-  body.theme6 .scene:before { background:radial-gradient(ellipse at 83% 10%,rgba(238,218,151,.34),transparent 28%),radial-gradient(ellipse at 10% 88%,rgba(115,155,104,.40),transparent 38%); }
-  .scene-mark { position:absolute; width:52vw; height:52vw; max-width:620px; max-height:620px; right:-13%; top:-30%; border-radius:50%; border:1px solid rgba(255,255,255,.15); box-shadow:0 0 0 35px rgba(255,255,255,.025),0 0 0 82px rgba(255,255,255,.018); }
-  .horizon { position:absolute; left:-10%; right:-10%; bottom:-32%; height:52%; border-radius:50% 50% 0 0; background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.22)); transform:rotate(-4deg); }
-  .wrap { width:100%; min-height:100vh; padding:22px 26px 15px; display:flex; flex-direction:column; position:relative; }
-  .topbar { display:flex; justify-content:space-between; align-items:center; min-height:42px; padding:0 3px 10px; }
-  .brand { font-size:20px; line-height:1.25; font-weight:800; letter-spacing:.04em; color:#FFFFFF; }
-  .brand-icon { margin-right:8px; }
-  .top-note { font-size:15px; font-weight:650; color:#E9F2FC; letter-spacing:.03em; white-space:nowrap; }
-  .top-dot { display:inline-block; width:9px; height:9px; border-radius:50%; margin-right:8px; background:#8EE3B8; box-shadow:0 0 9px rgba(142,227,184,.65); vertical-align:1px; }
-  .main { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(360px,.88fr); grid-column-gap:18px; flex:1; min-height:0; }
-  .panel { min-width:0; border:1px solid rgba(255,255,255,.30); border-radius:23px; background:rgba(4,15,28,.91); box-shadow:0 14px 34px rgba(0,0,0,.28); }
-  .left-panel { padding:25px 27px 21px; display:flex; flex-direction:column; justify-content:space-between; }
-  .section-label { font-size:16px; font-weight:750; color:#E4EDF7; letter-spacing:.08em; }
-  .clock-line { display:flex; align-items:flex-end; margin-top:15px; white-space:nowrap; }
-  .clock-period { font-size:25px; font-weight:800; color:#FFE09A; padding-bottom:12px; margin-right:12px; }
-  .clock-time { font-size:104px; line-height:.91; font-weight:750; letter-spacing:-.055em; color:#FFD36F; font-variant-numeric:tabular-nums; text-shadow:0 2px 18px rgba(255,196,88,.14); }
-  .clock-seconds { font-size:24px; font-weight:650; color:#DDEAF5; margin-left:9px; padding-bottom:11px; font-variant-numeric:tabular-nums; }
-  .date-line { margin-top:16px; font-size:24px; font-weight:700; color:#FFFFFF; line-height:1.35; letter-spacing:.02em; }
-  .date-sub { display:flex; flex-wrap:wrap; margin-top:12px; }
-  .info-pill { display:inline-block; margin:0 9px 8px 0; padding:9px 13px; border-radius:12px; border:1px solid rgba(255,255,255,.24); background:rgba(255,255,255,.09); color:#F2F6FC; font-size:16px; font-weight:650; line-height:1.35; }
-  .info-pill strong { color:#FFE09A; font-weight:800; }
-  .split-line { height:1px; background:rgba(230,240,250,.24); margin:15px 0 17px; }
-  .weather-block { margin-top:2px; }
-  .weather-title { display:flex; align-items:center; justify-content:space-between; }
-  .weather-title-text { font-size:19px; font-weight:800; color:#FFFFFF; }
-  .weather-place { font-size:15px; color:#CFDCE9; margin-top:4px; }
-  .refresh { min-height:44px; border:1px solid rgba(255,255,255,.34); border-radius:12px; padding:8px 14px; color:#FFFFFF; background:#263C51; font-family:inherit; font-size:15px; font-weight:700; -webkit-appearance:none; }
-  .weather-main { display:flex; align-items:center; margin-top:9px; min-height:105px; }
-  .weather-icon { width:76px; font-size:55px; line-height:1; text-align:center; margin-right:13px; }
-  .weather-temp { font-size:76px; line-height:.95; font-weight:750; letter-spacing:-.06em; color:#FFE09A; font-variant-numeric:tabular-nums; }
-  .weather-unit { font-size:28px; font-weight:700; margin-left:4px; color:#FFFFFF; vertical-align:top; }
-  .weather-desc { margin-left:17px; padding-top:7px; }
-  .weather-condition { font-size:20px; font-weight:800; color:#FFFFFF; }
-  .weather-feels { font-size:16px; font-weight:600; color:#D6E2EF; margin-top:6px; }
-  .highlow { margin-top:5px; font-size:16px; color:#E4EDF7; font-weight:650; }
-  .metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); grid-column-gap:10px; margin-top:12px; }
-  .metric { min-width:0; border:1px solid rgba(255,255,255,.19); border-radius:14px; background:rgba(255,255,255,.085); padding:12px 12px 11px; }
-  .metric-label { font-size:15px; font-weight:650; color:#D8E4EF; white-space:nowrap; }
-  .metric-value { font-size:25px; font-weight:800; color:#FFFFFF; margin-top:5px; white-space:nowrap; font-variant-numeric:tabular-nums; }
-  .metric-unit { font-size:14px; font-weight:650; color:#D8E4EF; margin-left:2px; }
-  .weather-foot { display:flex; justify-content:space-between; align-items:center; margin-top:12px; font-size:14px; line-height:1.35; color:#D3DFEA; }
-  .weather-status { min-width:0; padding-right:8px; }
-  .right-panel { padding:23px 23px 19px; display:flex; flex-direction:column; }
-  .calendar-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px; }
-  .calendar-title { font-size:20px; font-weight:800; color:#FFFFFF; }
-  .month-title { font-size:23px; font-weight:800; color:#FFE09A; text-align:right; }
-  .weekday-row, .calendar-grid { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); text-align:center; }
-  .weekday-row { margin-bottom:7px; }
-  .weekday-cell { font-size:16px; font-weight:800; color:#DCE7F2; padding:8px 0; }
-  .weekday-cell:first-child { color:#FFB7A7; }
-  .weekday-cell:last-child { color:#AFCBFF; }
-  .calendar-grid { grid-auto-rows:minmax(43px,1fr); flex:1; align-content:stretch; }
-  .day-cell { display:flex; align-items:center; justify-content:center; position:relative; min-width:0; margin:2px; border-radius:12px; font-size:20px; font-weight:650; color:#F4F7FB; font-variant-numeric:tabular-nums; }
-  .day-cell.empty { color:transparent; }
-  .day-cell.sunday { color:#FFC2B4; }
-  .day-cell.saturday { color:#BBD2FF; }
-  .day-cell.today { border:2px solid #8DE4D0; background:rgba(71,177,164,.19); color:#FFFFFF; font-weight:850; box-shadow:0 0 0 2px rgba(141,228,208,.10); }
-  .today-block { margin-top:16px; border-top:1px solid rgba(255,255,255,.25); padding-top:15px; }
-  .today-heading { font-size:16px; color:#D5E2EE; font-weight:700; }
-  .today-date { margin-top:5px; font-size:24px; color:#FFFFFF; font-weight:800; }
-  .today-lunar { margin-top:6px; font-size:17px; color:#FFE09A; font-weight:750; line-height:1.45; }
-  .solar-term-note { margin-top:6px; font-size:15px; color:#D9E5F0; line-height:1.45; }
-  .sun-times { display:flex; margin-top:13px; }
-  .sun-item { flex:1; border:1px solid rgba(255,255,255,.17); border-radius:12px; background:rgba(255,255,255,.07); padding:9px 11px; }
-  .sun-item + .sun-item { margin-left:9px; }
-  .sun-label { font-size:14px; color:#D5E2EE; font-weight:650; }
-  .sun-value { font-size:20px; color:#FFFFFF; font-weight:800; margin-top:3px; font-variant-numeric:tabular-nums; }
-  .footer { display:flex; justify-content:space-between; align-items:center; padding:11px 4px 0; color:#E1EAF3; font-size:14px; line-height:1.35; }
-  .footer strong { color:#FFE09A; }
-  .loading { color:#E6EDF5; }
-  @media (max-width:900px) and (orientation:landscape) {
-    .wrap { padding:15px 17px 11px; }
-    .topbar { min-height:35px; padding-bottom:8px; }
-    .brand { font-size:18px; }
-    .top-note { font-size:14px; }
-    .main { grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr); grid-column-gap:12px; }
-    .left-panel { padding:18px 19px 15px; }
-    .right-panel { padding:17px 17px 14px; }
-    .clock-time { font-size:88px; }
-    .clock-period { font-size:21px; padding-bottom:9px; margin-right:8px; }
-    .clock-seconds { font-size:20px; padding-bottom:8px; }
-    .date-line { font-size:21px; margin-top:12px; }
-    .info-pill { font-size:15px; padding:7px 10px; }
-    .weather-main { min-height:85px; margin-top:5px; }
-    .weather-icon { font-size:46px; width:58px; }
-    .weather-temp { font-size:65px; }
-    .weather-condition { font-size:18px; }
-    .weather-desc { margin-left:11px; }
-    .metric { padding:9px 9px 8px; }
-    .metric-label { font-size:14px; }
-    .metric-value { font-size:22px; }
-    .calendar-grid { grid-auto-rows:minmax(36px,1fr); }
-    .day-cell { font-size:18px; }
-    .today-block { margin-top:10px; padding-top:10px; }
-    .today-date { font-size:21px; }
-    .today-lunar { font-size:16px; }
-    .sun-times { margin-top:9px; }
-  }
-  @media (orientation:portrait) {
-    html, body { height:auto; min-height:100%; overflow:auto; }
-    .wrap { min-height:100vh; padding:16px; }
-    .topbar { align-items:flex-start; }
-    .brand { font-size:18px; }
-    .top-note { font-size:13px; }
-    .main { display:flex; flex-direction:column; }
-    .left-panel { padding:22px 20px 19px; }
-    .right-panel { margin-top:14px; padding:20px; min-height:510px; }
-    .clock-time { font-size:88px; }
-    .date-line { font-size:21px; }
-    .weather-temp { font-size:68px; }
-    .calendar-grid { grid-auto-rows:46px; }
-    .footer { font-size:12px; flex-wrap:wrap; }
-  }
-  @media (max-width:420px) {
-    .wrap { padding:12px; }
-    .brand { font-size:16px; }
-    .top-note { font-size:12px; }
-    .left-panel, .right-panel { border-radius:17px; }
-    .left-panel { padding:18px 15px; }
-    .right-panel { padding:16px 14px; }
-    .clock-time { font-size:72px; }
-    .clock-period { font-size:19px; margin-right:6px; }
-    .clock-seconds { font-size:18px; margin-left:5px; }
-    .date-line { font-size:18px; }
-    .weather-icon { font-size:42px; width:48px; margin-right:8px; }
-    .weather-temp { font-size:57px; }
-    .weather-desc { margin-left:8px; }
-    .weather-condition { font-size:17px; }
-    .weather-feels, .highlow { font-size:14px; }
-    .metric { padding:9px 7px; }
-    .metric-label { font-size:13px; }
-    .metric-value { font-size:19px; }
-    .metric-unit { font-size:12px; }
-    .day-cell { font-size:18px; }
-  }
-  @media (max-height:700px) and (orientation:landscape) {
-    .wrap { padding-top:11px; padding-bottom:8px; }
-    .topbar { min-height:31px; }
-    .left-panel { padding-top:15px; padding-bottom:12px; }
-    .right-panel { padding-top:13px; padding-bottom:11px; }
-    .clock-line { margin-top:8px; }
-    .clock-time { font-size:82px; }
-    .date-line { margin-top:8px; font-size:20px; }
-    .date-sub { margin-top:7px; }
-    .split-line { margin:8px 0 10px; }
-    .weather-main { min-height:72px; }
-    .weather-temp { font-size:58px; }
-    .metrics { margin-top:7px; }
-    .metric-value { margin-top:2px; }
-    .calendar-head { margin-bottom:9px; }
-    .calendar-grid { grid-auto-rows:minmax(30px,1fr); }
-    .today-block { margin-top:7px; padding-top:7px; }
-    .sun-times { margin-top:6px; }
-    .footer { padding-top:6px; }
-  }
-/* iPad mini 2 landscape: fit the complete dashboard inside one viewport. */
-@media screen and (orientation:landscape) and (min-width:700px) {
-  html, body { width:100%; height:100%; min-height:0; overflow:hidden; }
-  body { min-height:0; }
-  .wrap {
-    width:100%; height:100vh; min-height:0; max-height:100vh;
-    padding:12px 16px 7px; overflow:hidden;
-  }
-  .topbar { min-height:32px; height:32px; padding:0 3px 5px; flex:0 0 32px; }
-  .brand { font-size:18px; }
-  .top-note { font-size:13px; }
-  .main {
-    flex:1 1 auto; min-height:0; height:auto;
-    grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);
-    grid-column-gap:12px; overflow:hidden;
-  }
-  .panel { min-height:0; overflow:hidden; border-radius:18px; }
-  .left-panel { padding:14px 17px 12px; }
-  .right-panel { padding:14px 16px 11px; }
-  .section-label { font-size:14px; }
-  .clock-line { margin-top:7px; }
-  .clock-period { font-size:19px; padding-bottom:8px; margin-right:8px; }
-  .clock-time { font-size:72px; }
-  .clock-seconds { font-size:17px; padding-bottom:7px; margin-left:6px; }
-  .date-line { margin-top:8px; font-size:19px; }
-  .date-sub { margin-top:6px; }
-  .info-pill { font-size:13px; padding:5px 8px; margin:0 6px 5px 0; border-radius:9px; }
-  .split-line { margin:7px 0 8px; }
-  .weather-title-text { font-size:16px; }
-  .weather-place { font-size:12px; margin-top:2px; }
-  .refresh { min-height:34px; padding:5px 10px; font-size:13px; border-radius:9px; }
-  .weather-main { min-height:65px; margin-top:3px; }
-  .weather-icon { width:48px; font-size:39px; margin-right:7px; }
-  .weather-temp { font-size:56px; }
-  .weather-unit { font-size:20px; }
-  .weather-desc { margin-left:9px; padding-top:3px; }
-  .weather-condition { font-size:15px; }
-  .weather-feels { font-size:12px; margin-top:3px; }
-  .highlow { margin-top:2px; font-size:13px; }
-  .metrics { margin-top:7px; grid-column-gap:7px; }
-  .metric { padding:7px 8px 6px; border-radius:10px; }
-  .metric-label { font-size:12px; }
-  .metric-value { font-size:19px; margin-top:2px; }
-  .metric-unit { font-size:11px; }
-  .weather-foot { margin-top:7px; font-size:11px; }
-  .calendar-head { margin-bottom:8px; }
-  .calendar-title { font-size:17px; }
-  .month-title { font-size:19px; }
-  .weekday-row { margin-bottom:3px; }
-  .weekday-cell { font-size:13px; padding:4px 0; }
-  .calendar-grid { grid-auto-rows:minmax(25px,1fr); }
-  .day-cell { margin:1px; border-radius:8px; font-size:16px; }
-  .today-block { margin-top:8px; padding-top:7px; }
-  .today-heading { font-size:12px; }
-  .today-date { margin-top:2px; font-size:18px; }
-  .today-lunar { margin-top:3px; font-size:14px; }
-  .solar-term-note { margin-top:2px; font-size:11px; line-height:1.3; }
-  .sun-times { margin-top:6px; }
-  .sun-item { padding:5px 8px; border-radius:9px; }
-  .sun-item + .sun-item { margin-left:7px; }
-  .sun-label { font-size:11px; }
-  .sun-value { font-size:16px; margin-top:1px; }
-  .footer { flex:0 0 auto; padding:5px 3px 0; font-size:11px; }
+<meta name="theme-color" content="#0b263b">
+<title>高雄生活資訊看板</title>
+<style type="text/css">
+/* iPad mini 2 / iOS 12.5.8：以 ES5 與表格排版為主 */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden !important;
+  background: #071827;
+  color: #f4f7fb;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Heiti TC", "Microsoft JhengHei", sans-serif;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
 }
-/* On portrait screens, avoid a long scrolling layout: show a clear rotate hint. */
-@media screen and (orientation:portrait) {
-  html, body { height:100%; min-height:0; overflow:hidden; }
-  .wrap { display:none; }
-  body:after {
-    content:"請將 iPad 旋轉為橫向\A 以完整顯示高雄生活看板";
-    white-space:pre-line; position:fixed; left:8%; right:8%; top:42%;
-    text-align:center; color:#FFFFFF; font-size:22px; line-height:1.8;
-    font-weight:700; background:rgba(4,15,28,.92); border:1px solid rgba(255,255,255,.3);
-    border-radius:18px; padding:24px 16px;
-  }
+* { box-sizing: border-box; }
+button { font-family: inherit; -webkit-appearance: none; }
+#board {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  padding: 10px;
+  background: #0b263b;
+  background-image: radial-gradient(ellipse at 88% 6%, rgba(52,116,139,.42), transparent 37%), linear-gradient(135deg,#0b2437 0%,#102d42 48%,#071827 100%);
 }
-
+.main-table { width: 100%; height: 100%; table-layout: fixed; border-collapse: collapse; }
+.main-table td { height: 100%; padding: 0; vertical-align: top; }
+.main-table .left-col { width: 44%; padding-right: 7px; }
+.main-table .right-col { width: 56%; padding-left: 7px; }
+.left-table, .right-table { width: 100%; height: 100%; table-layout: fixed; border-collapse: collapse; }
+.left-table td, .right-table td { position: relative; height: 100%; padding: 0; vertical-align: top; }
+.left-stack { position: relative; width: 100%; height: 100%; }
+.right-stack { position: relative; width: 100%; height: 100%; }
+.card-slot, .wall-slot, .calendar-slot { position: absolute; left: 0; right: 0; overflow: hidden; }
+.time-slot { top: 0; height: 33.2%; }
+.weather-slot { top: calc(33.2% + 8px); height: 42.9%; }
+.life-slot { top: calc(76.1% + 16px); height: 21.1%; }
+.wall-slot { top: 0; height: 39.1%; }
+.calendar-slot { top: calc(39.1% + 8px); height: 59.7%; }
+.card-slot .card, .wall-slot .wallpaper, .calendar-slot .card { height: 100%; }
+.card, .wallpaper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgba(176,207,226,.27);
+  border-radius: 18px;
+  background: rgba(5,18,31,.90);
+  box-shadow: 0 5px 18px rgba(0,0,0,.20);
+}
+.card-inner { width: 100%; height: 100%; padding: 11px 13px; overflow: hidden; }
+.label { color: #b7c8d7; font-size: 12px; font-weight: 600; }
+.gold { color: #ffd166; }
+.muted { color: #b9c9d8; }
+.brand-row, .time-row, .card-heading, .weather-main, .metric-table, .sun-table, .tomorrow-table, .life-bottom, .calendar-head, .calendar, .control-table {
+  width: 100%; table-layout: fixed; border-collapse: collapse;
+}
+.brand-row td { padding: 0 0 3px 0; vertical-align: middle; }
+.brand-mark { color: #ffd166; font-size: 17px; padding-right: 6px; }
+.brand-name { color: #f5f8fb; font-size: 14px; font-weight: 700; letter-spacing: .5px; white-space: nowrap; }
+.live-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: #6ee7b7; margin-right: 5px; }
+.time-row td { padding: 0; vertical-align: bottom; }
+.time { color: #ffd166; font-size: 65px; line-height: 1.02; font-weight: 750; letter-spacing: -2px; white-space: nowrap; }
+.ampm { color: #fff0c2; font-size: 17px; font-weight: 700; padding-left: 7px; white-space: nowrap; }
+.date-line { margin-top: 4px; color: #f4f7fb; font-size: 17px; line-height: 1.3; font-weight: 700; white-space: nowrap; }
+.date-sub { margin-top: 6px; padding-top: 6px; border-top: 1px solid rgba(185,205,220,.24); color: #c7d4df; font-size: 13px; line-height: 1.35; }
+.solar-line { margin-top: 5px; color: #ffd98a; font-size: 12px; line-height: 1.3; }
+.weather-card .card-inner { padding: 10px 12px 8px; }
+.card-heading { margin-bottom: 2px; }
+.card-heading td { padding: 0; vertical-align: middle; }
+.header-title { color: #f5f8fb; font-size: 14px; font-weight: 700; white-space: nowrap; }
+.pill { display: inline-block; border: 1px solid rgba(255,209,102,.38); border-radius: 10px; color: #ffdb91; font-size: 10px; line-height: 1.2; padding: 3px 6px; white-space: nowrap; }
+.weather-main td { vertical-align: middle; padding: 4px 0; }
+.weather-symbol { width: 48px; font-size: 43px; line-height: 1; }
+.temp { color: #ffd166; font-size: 47px; line-height: 1; font-weight: 750; white-space: nowrap; }
+.condition { color: #f4f7fb; font-size: 13px; font-weight: 650; padding-top: 2px; }
+.feels { color: #b9c9d8; font-size: 11px; padding-top: 2px; }
+.highlow { width: 102px; text-align: right; color: #d2deea; font-size: 11px; line-height: 1.55; white-space: nowrap; }
+.highlow strong { color: #fff; font-size: 12px; }
+.metric-table { border-spacing: 0; margin-top: 9px; }
+.metric-table td { width: 33.33%; padding: 8px 4px 7px; text-align: center; vertical-align: middle; background: rgba(151,184,207,.10); border: 1px solid rgba(177,205,223,.15); border-radius: 9px; }
+.metric-name { color: #b9c9d8; font-size: 10px; white-space: nowrap; }
+.metric-value { color: #fff; font-size: 18px; line-height: 1.2; font-weight: 700; padding-top: 2px; white-space: nowrap; }
+.metric-unit { font-size: 10px; font-weight: 500; }
+.sun-table { margin-top: 8px; }
+.sun-table td { padding: 0 3px; color: #b9c9d8; font-size: 10px; white-space: nowrap; }
+.sun-table strong { color: #f4f7fb; font-size: 11px; padding-left: 3px; }
+.tomorrow { margin-top: 8px; padding-top: 6px; border-top: 1px solid rgba(185,205,220,.20); }
+.tomorrow-title { color: #c5d3df; font-size: 11px; font-weight: 700; margin-bottom: 4px; white-space: nowrap; }
+.tomorrow-table td { padding: 3px 0; vertical-align: middle; color: #e9f0f6; font-size: 11px; }
+.tomorrow-icon { width: 29px; font-size: 20px !important; }
+.tomorrow-temp { width: 82px; color: #ffd166 !important; font-size: 13px !important; font-weight: 700; text-align: right; white-space: nowrap; }
+.tomorrow-rain { width: 67px; color: #b8d5ed !important; font-size: 10px !important; text-align: right; white-space: nowrap; }
+.life-card .card-inner { padding: 9px 12px 8px; }
+.life-heading { color: #f5f8fb; font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+.advice { color: #e8eff5; font-size: 13px; line-height: 1.45; }
+.life-bottom { margin-top: 8px; }
+.life-bottom td { width: 33.33%; padding: 7px 2px 6px; text-align: center; vertical-align: middle; background: rgba(151,184,207,.10); border: 1px solid rgba(177,205,223,.14); border-radius: 8px; }
+.life-bottom small { display: block; color: #b9c9d8; font-size: 10px; white-space: nowrap; }
+.life-bottom strong { display: block; color: #ffd166; font-size: 14px; padding-top: 2px; white-space: nowrap; }
+.wallpaper { background: #12374a; }
+.wall-fallback { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background-position: center center; background-size: cover; }
+.wall-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; -webkit-transition: opacity .25s linear; transition: opacity .25s linear; }
+.wall-img.loaded { opacity: 1; }
+.wall-shade { position: absolute; left: 0; top: 0; right: 0; bottom: 0; background: linear-gradient(180deg,rgba(8,20,34,.02) 0%,rgba(8,20,34,.05) 38%,rgba(3,15,27,.82) 100%); }
+.wall-copy { position: absolute; left: 15px; bottom: 13px; right: 15px; z-index: 3; }
+.wall-kicker { color: #f8dba8; font-size: 10px; letter-spacing: 1px; font-weight: 700; }
+.wall-title { color: #fff; font-size: 21px; font-weight: 750; margin-top: 3px; text-shadow: 0 2px 10px rgba(0,0,0,.38); }
+.wall-meta { color: #d7e1e8; font-size: 10px; margin-top: 4px; }
+.calendar-card .card-inner { padding: 10px 11px 9px; }
+.calendar-head { margin-bottom: 3px; }
+.calendar-head td { vertical-align: middle; padding: 0; }
+.month-sub { color: #aebfce; font-size: 10px; letter-spacing: .5px; }
+.month-title { color: #fff; font-size: 20px; font-weight: 750; line-height: 1.25; }
+.month-tag { text-align: right; color: #b9c9d8; font-size: 10px; line-height: 1.5; }
+.calendar { height: calc(100% - 59px); border-collapse: separate; border-spacing: 3px 2px; }
+.calendar thead { height: 22px; }
+.calendar tbody { height: calc(100% - 22px); }
+.calendar tbody tr { height: 50px; }
+.calendar th { height: 22px; color: #bfd0de; font-size: 11px; font-weight: 700; border-bottom: 1px solid rgba(174,200,220,.18); }
+.calendar th.weekend { color: #f4b7a9; }
+.calendar td { width: 14.285%; text-align: center; vertical-align: middle; padding: 1px; border-radius: 8px; background: rgba(151,184,207,.075); border: 1px solid rgba(177,205,223,.07); overflow: hidden; }
+.calendar td.empty { background: transparent; border-color: transparent; }
+.calendar .day { color: #f6f8fb; font-size: 17px; line-height: 1.05; font-weight: 650; }
+.calendar .lunar { color: #aebfce; font-size: 9px; line-height: 1.2; margin-top: 2px; white-space: nowrap; }
+.calendar td.weekend .day { color: #ffd0bf; }
+.calendar td.today { background: rgba(255,209,102,.16); border: 2px solid #ffd166; box-shadow: 0 0 10px rgba(255,209,102,.14); }
+.calendar td.today .day { color: #ffd166; font-size: 19px; }
+.calendar td.term .lunar { color: #ffd166; font-weight: 700; }
+.calendar td.outmonth .day { color: #708394; }
+.calendar-foot { position: absolute; right: 13px; bottom: 7px; color: rgba(203,220,232,.62); font-size: 9px; }
+.controls { position: absolute; right: 16px; bottom: 9px; z-index: 10; }
+.control-table { width: auto; border-collapse: separate; border-spacing: 5px 0; }
+.control-table td { padding: 0; }
+.control-button { border: 1px solid rgba(211,227,238,.32); border-radius: 12px; background: rgba(4,17,29,.62); color: #d7e3ec; font-size: 10px; line-height: 1.2; padding: 5px 8px; opacity: .82; }
+.control-button:active { background: rgba(255,209,102,.22); color: #ffd166; }
+.status-note { position: absolute; left: 15px; bottom: 8px; z-index: 5; color: rgba(203,220,232,.48); font-size: 8px; }
+#portrait-alert { display: none; position: fixed; z-index: 9999; left: 0; top: 0; right: 0; bottom: 0; width: 100%; height: 100%; background: #071827; color: #fff; text-align: center; }
+#portrait-alert table { width: 100%; height: 100%; table-layout: fixed; border-collapse: collapse; }
+#portrait-alert td { text-align: center; vertical-align: middle; padding: 24px; }
+.rotate-icon { color: #ffd166; font-size: 54px; }
+.rotate-title { color: #ffd166; font-size: 25px; font-weight: 700; margin-top: 12px; }
+.rotate-text { color: #d2deea; font-size: 17px; line-height: 1.7; margin-top: 10px; }
+@media screen and (orientation: portrait) {
+  #portrait-alert { display: block; }
+}
+@media screen and (max-height: 700px) and (orientation: landscape) {
+  #board { padding: 7px; }
+  .main-table .left-col { padding-right: 5px; }
+  .main-table .right-col { padding-left: 5px; }
+  .left-table td, .right-table td { padding-bottom: 5px; }
+  .left-table tr:last-child td, .right-table tr:last-child td { padding-bottom: 0; }
+  .card-inner { padding: 8px 10px; }
+  .time-card .card-inner { padding: 8px 12px; }
+  .time { font-size: 56px; }
+  .date-line { font-size: 15px; }
+  .date-sub { margin-top: 3px; padding-top: 4px; font-size: 11px; }
+  .solar-line { margin-top: 3px; font-size: 10px; }
+  .weather-card .card-inner { padding: 7px 9px 5px; }
+  .temp { font-size: 37px; }
+  .weather-symbol { font-size: 33px; }
+  .metric-table { margin-top: 5px; }
+  .metric-table td { padding: 4px 2px 3px; }
+  .metric-value { font-size: 16px; }
+  .sun-table, .tomorrow { margin-top: 4px; }
+  .life-card .card-inner { padding: 7px 10px 5px; }
+  .life-bottom { margin-top: 4px; }
+  .life-bottom td { padding: 4px 2px 3px; }
+  .life-bottom strong { font-size: 12px; }
+  .calendar-card .card-inner { padding: 7px 9px 6px; }
+  .calendar { height: calc(100% - 54px); border-spacing: 2px 1px; }
+  .calendar tbody tr { height: 50px; }
+  .calendar .day { font-size: 15px; }
+  .calendar .lunar { font-size: 8px; }
+}
 </style>
+<script type="text/javascript">
+function loadLunarFallback() {
+  var s = document.createElement('script');
+  s.type = 'text/javascript';
+  s.src = 'https://unpkg.com/lunar-javascript@1.8.3/lunar.js';
+  s.onerror = function () { window.lunarLoadFailed = true; };
+  document.getElementsByTagName('head')[0].appendChild(s);
+}
+</script>
+<script type="text/javascript" src="https://cdn.jsdelivr.net/npm/lunar-javascript@1.8.3/lunar.js" onerror="loadLunarFallback();"></script>
 </head>
-<body class="theme0">
-<div class="scene" aria-hidden="true"><div class="scene-mark"></div><div class="horizon"></div></div>
-<div class="wrap">
-  <header class="topbar">
-    <div class="brand"><span class="brand-icon">☀</span>高雄生活看板</div>
-    <div class="top-note"><span class="top-dot"></span>臺灣標準時間・GMT+8</div>
-  </header>
-  <main class="main">
-    <section class="panel left-panel" aria-label="時間與天氣">
-      <div class="time-block">
-        <div class="section-label">現在時間</div>
-        <div class="clock-line">
-          <div class="clock-period" id="clockPeriod">上午</div>
-          <div class="clock-time" id="clockTime">--:--</div>
-          <div class="clock-seconds" id="clockSeconds">:--</div>
+<body>
+<div id="board">
+  <table class="main-table" cellpadding="0" cellspacing="0"><tbody><tr>
+    <td class="left-col">
+      <table class="left-table" cellpadding="0" cellspacing="0"><tbody><tr><td>
+        <div class="left-stack">
+          <div class="card-slot time-slot"><div class="card time-card"><div class="card-inner">
+            <table class="brand-row"><tbody><tr><td><span class="brand-mark">☀</span><span class="brand-name">高雄生活資訊看板</span></td><td style="text-align:right;"><span class="live-dot"></span><span class="label">台灣時間</span></td></tr></tbody></table>
+            <table class="time-row"><tbody><tr><td><span id="clock-time" class="time">10:44</span><span id="clock-ampm" class="ampm">上午</span></td></tr></tbody></table>
+            <div id="date-line" class="date-line">2027 年 1 月 2 日　星期六</div>
+            <div id="lunar-line" class="date-sub">農曆資料載入中…</div>
+            <div id="solar-line" class="solar-line">節氣資料載入中…</div>
+          </div></div></div>
+          <div class="card-slot weather-slot"><div class="card weather-card"><div class="card-inner">
+            <table class="card-heading"><tbody><tr><td class="header-title">高雄市三民區・今日天氣</td><td style="text-align:right;"><span id="weather-status" class="pill">離線預設資料</span></td></tr></tbody></table>
+            <table class="weather-main"><tbody><tr>
+              <td id="weather-icon" class="weather-symbol">⛅</td>
+              <td><div id="weather-temp" class="temp">22°</div><div id="weather-desc" class="condition">多雲時晴</div><div id="weather-feels" class="feels">體感溫度 21°C</div></td>
+              <td class="highlow">今日最高 <strong id="weather-high">24°</strong><br>今日最低 <strong id="weather-low">17°</strong></td>
+            </tr></tbody></table>
+            <table class="metric-table"><tbody><tr>
+              <td><div class="metric-name">降雨機率</div><div id="weather-rain" class="metric-value">10<span class="metric-unit">%</span></div></td>
+              <td><div class="metric-name">相對濕度</div><div id="weather-humidity" class="metric-value">68<span class="metric-unit">%</span></div></td>
+              <td><div class="metric-name">風速</div><div id="weather-wind" class="metric-value">9<span class="metric-unit"> km/h</span></div></td>
+            </tr></tbody></table>
+            <table class="sun-table"><tbody><tr><td>☀ 日出<strong id="weather-sunrise">06:42</strong></td><td>☾ 日落<strong id="weather-sunset">17:22</strong></td><td style="text-align:right;">三民區</td></tr></tbody></table>
+            <div class="tomorrow">
+              <div id="tomorrow-title" class="tomorrow-title">明日天氣預報</div>
+              <table class="tomorrow-table"><tbody><tr><td id="tomorrow-icon" class="tomorrow-icon">🌤️</td><td id="tomorrow-desc">晴時多雲</td><td id="tomorrow-temp" class="tomorrow-temp">23° / 18°</td><td id="tomorrow-rain" class="tomorrow-rain">降雨 10%</td></tr></tbody></table>
+            </div>
+          </div></div></div>
+          <div class="card-slot life-slot"><div class="card life-card"><div class="card-inner">
+            <div class="life-heading">生活建議與提醒</div>
+            <div id="life-advice" class="advice">早晚微涼，外出建議加件薄外套；降雨機率低，適合安排戶外活動。</div>
+            <table class="life-bottom"><tbody><tr>
+              <td><small>舒適度</small><strong id="life-comfort">舒適</strong></td>
+              <td><small>空品參考 AQI</small><strong id="life-aqi" title="固定離線參考值，非即時測站資料">良好 35</strong></td>
+              <td><small>紫外線參考</small><strong id="life-uv">低 2</strong></td>
+            </tr></tbody></table>
+          </div></div></div>
         </div>
-        <div class="date-line" id="dateLine">正在讀取日期…</div>
-        <div class="date-sub">
-          <div class="info-pill" id="lunarDate">農曆資料載入中…</div>
-          <div class="info-pill" id="solarTerm">節氣資料載入中…</div>
+      </td></tr></tbody></table>
+    </td>
+    <td class="right-col">
+      <table class="right-table" cellpadding="0" cellspacing="0"><tbody><tr><td>
+        <div class="right-stack">
+          <div class="wall-slot"><div class="wallpaper">
+            <div id="wall-fallback" class="wall-fallback"></div>
+            <img id="wall-img" class="wall-img" alt="每日高雄風景桌布">
+            <div class="wall-shade"></div>
+            <div class="wall-copy">
+              <div class="wall-kicker">每日風景　・　高雄日常</div>
+              <div id="wall-title" class="wall-title">港灣暮色・南方暖陽</div>
+              <div id="wall-meta" class="wall-meta">2027.01.02　｜　深海藍主題　1 / 7</div>
+            </div>
+          </div></div>
+          <div class="calendar-slot"><div class="card calendar-card"><div class="card-inner">
+            <table class="calendar-head"><tbody><tr><td><div class="month-sub">農曆・國曆月曆</div><div id="month-title" class="month-title">2027 年 1 月</div></td><td id="month-tag" class="month-tag">星期日為每週起始<br>今日：1 月 2 日</td></tr></tbody></table>
+            <table class="calendar" id="calendar-table"><thead><tr><th class="weekend">日</th><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th class="weekend">六</th></tr></thead><tbody id="calendar-body"></tbody></table>
+            <div class="calendar-foot">農曆與節氣由日曆資料換算</div>
+          </div></div></div>
         </div>
-      </div>
-      <div class="weather-block">
-        <div class="split-line"></div>
-        <div class="weather-title">
-          <div>
-            <div class="weather-title-text">今日天氣</div>
-            <div class="weather-place">高雄市・三民區（區域預報）</div>
-          </div>
-          <button class="refresh" id="refreshButton" type="button" aria-label="更新天氣">重新整理</button>
-        </div>
-        <div class="weather-main">
-          <div class="weather-icon" id="weatherIcon">🌤️</div>
-          <div>
-            <span class="weather-temp" id="temperature">--</span><span class="weather-unit">°C</span>
-          </div>
-          <div class="weather-desc">
-            <div class="weather-condition" id="weatherText">正在取得天氣…</div>
-            <div class="weather-feels" id="feelsLike">體感 --°C</div>
-          </div>
-        </div>
-        <div class="highlow" id="highlow">今日最高 --°C　最低 --°C</div>
-        <div class="metrics">
-          <div class="metric">
-            <div class="metric-label">降雨機率</div>
-            <div class="metric-value" id="rainChance">--<span class="metric-unit">%</span></div>
-          </div>
-          <div class="metric">
-            <div class="metric-label">相對濕度</div>
-            <div class="metric-value" id="humidity">--<span class="metric-unit">%</span></div>
-          </div>
-          <div class="metric">
-            <div class="metric-label">風速</div>
-            <div class="metric-value" id="wind">--<span class="metric-unit">km/h</span></div>
-          </div>
-        </div>
-        <div class="weather-foot">
-          <div class="weather-status" id="weatherUpdated">天氣資料載入中…</div>
-          <div id="sunriseSunset">日出 --:--・日落 --:--</div>
-        </div>
-      </div>
-    </section>
-    <section class="panel right-panel" aria-label="本月月曆">
-      <div class="calendar-head">
-        <div class="calendar-title">月曆</div>
-        <div class="month-title" id="monthTitle">---- 年 -- 月</div>
-      </div>
-      <div class="weekday-row" aria-hidden="true">
-        <div class="weekday-cell">日</div><div class="weekday-cell">一</div><div class="weekday-cell">二</div><div class="weekday-cell">三</div><div class="weekday-cell">四</div><div class="weekday-cell">五</div><div class="weekday-cell">六</div>
-      </div>
-      <div class="calendar-grid" id="calendarGrid"></div>
-      <div class="today-block">
-        <div class="today-heading">今天</div>
-        <div class="today-date" id="todayDate">---- 年 -- 月 -- 日</div>
-        <div class="today-lunar" id="todayLunar">農曆資料載入中…</div>
-        <div class="solar-term-note" id="todaySolarTerm">二十四節氣載入中…</div>
-        <div class="sun-times">
-          <div class="sun-item"><div class="sun-label">日出</div><div class="sun-value" id="sunrise">--:--</div></div>
-          <div class="sun-item"><div class="sun-label">日落</div><div class="sun-value" id="sunset">--:--</div></div>
-        </div>
-      </div>
-    </section>
-  </main>
-  <footer class="footer">
-    <div>背景每日自動輪替・資訊採高對比顯示</div>
-    <div id="systemStatus">天氣資料來源：Open-Meteo</div>
-  </footer>
+      </td></tr></tbody></table>
+    </td>
+  </tr></tbody></table>
+  <div class="controls"><table class="control-table"><tbody><tr>
+    <td><button id="theme-button" class="control-button" type="button">主題 1/7</button></td>
+    <td><button id="wall-button" class="control-button" type="button">換張桌布</button></td>
+  </tr></tbody></table></div>
 </div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/lunar-javascript/1.7.7/lunar.js"></script>
-<script>
+<div id="portrait-alert"><table><tbody><tr><td>
+  <div class="rotate-icon">↻</div>
+  <div class="rotate-title">請將 iPad 旋轉為橫向</div>
+  <div class="rotate-text">高雄生活資訊看板採橫向全版設計。<br>請將 iPad mini 2 轉為橫向後繼續使用。</div>
+</td></tr></tbody></table></div>
+<script type="text/javascript">
 (function () {
-  'use strict';
-  var WEEKDAYS = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
-  var API_URL = 'https://api.open-meteo.com/v1/forecast?latitude=22.648&longitude=120.317&current=temperature_2m,relative_humidity_2m,apparent_temperature,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset&timezone=Asia%2FTaipei&forecast_days=1&temperature_unit=celsius&wind_speed_unit=kmh';
+  var THEMES = [
+    {name:'深海藍',bg:'radial-gradient(ellipse at 88% 6%,rgba(52,116,139,.42),transparent 37%),linear-gradient(135deg,#0b2437 0%,#102d42 48%,#071827 100%)',a:'#244d60',b:'#e0a86b',c:'#092438'},
+    {name:'森嶼綠',bg:'radial-gradient(ellipse at 85% 8%,rgba(57,133,105,.35),transparent 38%),linear-gradient(135deg,#0b2c2c 0%,#123f3b 48%,#071d23 100%)',a:'#285f53',b:'#d3b276',c:'#0b302c'},
+    {name:'暮色紫',bg:'radial-gradient(ellipse at 85% 8%,rgba(121,91,145,.35),transparent 38%),linear-gradient(135deg,#211e39 0%,#342b4b 48%,#111a2d 100%)',a:'#594b70',b:'#d99b83',c:'#171c33'},
+    {name:'暖沙棕',bg:'radial-gradient(ellipse at 85% 8%,rgba(156,111,72,.34),transparent 38%),linear-gradient(135deg,#35291f 0%,#4b392d 48%,#1e1a1a 100%)',a:'#7b5842',b:'#edbb79',c:'#30251f'},
+    {name:'霧光灰藍',bg:'radial-gradient(ellipse at 85% 8%,rgba(93,133,159,.34),transparent 38%),linear-gradient(135deg,#192b3b 0%,#304354 48%,#101d2b 100%)',a:'#506a7a',b:'#d5b78e',c:'#172737'},
+    {name:'海松青',bg:'radial-gradient(ellipse at 85% 8%,rgba(47,135,139,.34),transparent 38%),linear-gradient(135deg,#092f39 0%,#14505a 48%,#071e2a 100%)',a:'#28717a',b:'#edbc83',c:'#0b3038'},
+    {name:'星夜靛藍',bg:'radial-gradient(ellipse at 85% 8%,rgba(77,91,160,.35),transparent 38%),linear-gradient(135deg,#111b3b 0%,#222e5b 48%,#080f27 100%)',a:'#3c4d80',b:'#e6ad85',c:'#111b3c'}
+  ];
+  var WALL_TITLES = ['港灣暮色・南方暖陽','山海之間・靜謐日常','城市微光・夜色溫柔','晨光漫步・海風徐徐','雲影天青・悠閒片刻','海岸拾光・晴朗日子','星夜高雄・城市剪影'];
+  var weekNames = ['日','一','二','三','四','五','六'];
+  var wallImageLoaded = false;
+  var themeIndex = 0;
+  var wallCounter = 0;
+  var wallTimeout = null;
   var lastDateKey = '';
-  function pad(n) { return n < 10 ? '0' + n : String(n); }
-  function taiwanDate() { return new Date(new Date().getTime() + 8 * 60 * 60 * 1000); }
-  function setText(id, value) { var el = document.getElementById(id); if (el) { el.textContent = value; } }
-  function dateKey(y, m, d) { return y + '-' + pad(m) + '-' + pad(d); }
-  function shortDate(solar) {
-    if (!solar) { return ''; }
-    return solar.getMonth() + '月' + solar.getDay() + '日';
+  var lastThemeDay = '';
+  var weatherData = {temp:22,feels:21,high:24,low:17,rain:10,humidity:68,wind:9,sunrise:'06:42',sunset:'17:22',code:2,tomorrowCode:1,tomorrowHigh:23,tomorrowLow:18,tomorrowRain:10,uv:2};
+
+  function byId(id) { return document.getElementById(id); }
+  function setText(id, value) {
+    var el = byId(id);
+    if (el) {
+      if (typeof el.textContent !== 'undefined') { el.textContent = value; }
+      else { el.innerText = value; }
+    }
   }
-  function getLunarInfo(y, m, d) {
-    var result = { lunar:'農曆資料暫時無法載入', term:'二十四節氣資料暫時無法載入', nextTerm:'' };
+  function pad2(n) { return n < 10 ? '0' + n : String(n); }
+  function taiwanNow() {
+    var now = new Date();
+    return new Date(now.getTime() + (now.getTimezoneOffset() + 480) * 60000);
+  }
+  function dateKey(d) { return d.getFullYear() + pad2(d.getMonth() + 1) + pad2(d.getDate()); }
+  function formatMonthDay(m, d) { return m + ' 月 ' + d + ' 日'; }
+  function ordinalDay(d) {
+    var start = new Date(d.getFullYear(), 0, 1);
+    return Math.floor((d.getTime() - start.getTime()) / 86400000);
+  }
+  function dailyThemeKey(d) {
+    var shifted = new Date(d.getTime() - 5 * 60 * 60 * 1000);
+    return dateKey(shifted);
+  }
+  function themeFromDay(d) {
+    var shifted = new Date(d.getTime() - 5 * 60 * 60 * 1000);
+    var y = shifted.getFullYear();
+    var jan = new Date(y, 0, 1);
+    var dayNo = Math.floor((shifted.getTime() - jan.getTime()) / 86400000);
+    return (dayNo + y) % 7;
+  }
+  function applyTheme(index) {
+    themeIndex = (index + 7) % 7;
+    byId('board').style.backgroundImage = THEMES[themeIndex].bg;
+    setText('theme-button', '主題 ' + (themeIndex + 1) + '/7');
+    updateWallMeta();
+  }
+  function updateWallMeta() {
+    var d = taiwanNow();
+    var text = d.getFullYear() + '.' + pad2(d.getMonth() + 1) + '.' + pad2(d.getDate()) + '　｜　' + THEMES[themeIndex].name + '主題　' + (themeIndex + 1) + ' / 7';
+    setText('wall-meta', text);
+  }
+  function makeSvgFallback(index) {
+    var t = THEMES[index];
+    var scenes = [
+      '<circle cx="900" cy="135" r="76" fill="SUN" opacity=".88"/><path d="M0 330 Q160 195 310 300 T620 275 T920 245 T1200 300 L1200 520 L0 520Z" fill="#183d4b"/><path d="M0 365 Q150 285 300 350 T600 330 T900 300 T1200 350 L1200 520 L0 520Z" fill="#0b2638"/><g fill="#071a27"><rect x="140" y="285" width="24" height="96"/><rect x="178" y="260" width="18" height="121"/><rect x="210" y="300" width="34" height="81"/><rect x="1015" y="280" width="24" height="101"/><rect x="1055" y="250" width="18" height="131"/></g>',
+      '<circle cx="930" cy="125" r="66" fill="SUN" opacity=".8"/><path d="M0 360 Q180 160 390 320 Q560 170 760 315 Q980 145 1200 300 L1200 520 L0 520Z" fill="#275c50"/><path d="M0 405 Q180 270 360 385 Q590 260 780 390 Q1000 270 1200 380 L1200 520 L0 520Z" fill="#103c37"/><g fill="#092d2b"><path d="M100 395 l18 -48 l18 48z"/><path d="M104 370 l14 -42 l14 42z"/><path d="M1040 395 l20 -53 l20 53z"/></g>',
+      '<circle cx="850" cy="130" r="72" fill="SUN" opacity=".85"/><path d="M0 390 L210 180 L380 350 L610 130 L850 370 L1030 210 L1200 390 L1200 520 L0 520Z" fill="#4c4c70"/><path d="M0 420 L260 285 L470 420 L750 250 L980 420 L1200 310 L1200 520 L0 520Z" fill="#171d3c"/>',
+      '<circle cx="880" cy="145" r="83" fill="SUN" opacity=".82"/><path d="M0 350 Q230 275 420 350 T820 340 T1200 320 L1200 520 L0 520Z" fill="#876247"/><path d="M0 415 Q240 370 480 415 T960 405 T1200 410 L1200 520 L0 520Z" fill="#34271f"/><path d="M120 400 L220 245 L315 400Z M850 390 L960 220 L1080 390Z" fill="#59402f"/>',
+      '<circle cx="900" cy="125" r="60" fill="SUN" opacity=".62"/><path d="M0 340 Q220 220 420 340 T820 330 T1200 320 L1200 520 L0 520Z" fill="#4c6576" opacity=".8"/><path d="M0 390 Q220 300 440 390 T880 380 T1200 390 L1200 520 L0 520Z" fill="#1b3447"/><path d="M0 430 Q300 400 600 430 T1200 425" stroke="#d8c7a4" stroke-opacity=".45" stroke-width="4" fill="none"/>',
+      '<circle cx="910" cy="120" r="73" fill="SUN" opacity=".86"/><path d="M0 340 Q150 240 330 340 T680 330 T1000 325 T1200 340 L1200 520 L0 520Z" fill="#2b6970"/><path d="M0 400 Q240 350 480 400 T960 390 T1200 400 L1200 520 L0 520Z" fill="#0b3038"/><g stroke="#092c30" stroke-width="13" fill="none"><path d="M165 410 Q180 315 170 235 M170 250 Q120 205 95 225 M170 250 Q215 195 245 215 M170 280 Q130 260 112 275 M170 280 Q210 255 230 270"/><path d="M1040 410 Q1055 320 1045 260 M1045 275 Q1000 230 980 245 M1045 275 Q1090 225 1110 240"/></g>',
+      '<circle cx="930" cy="128" r="62" fill="SUN" opacity=".82"/><g fill="#d7e3ef" opacity=".75"><circle cx="160" cy="110" r="3"/><circle cx="310" cy="80" r="3"/><circle cx="500" cy="145" r="2"/><circle cx="720" cy="70" r="3"/><circle cx="1080" cy="190" r="2"/></g><path d="M0 350 Q190 260 390 350 T780 340 T1200 325 L1200 520 L0 520Z" fill="#35446f"/><path d="M0 410 L0 360 L120 345 L160 300 L205 350 L260 340 L305 385 L380 385 L410 320 L465 320 L490 390 L590 380 L630 300 L680 300 L710 390 L820 390 L850 330 L910 330 L940 390 L1030 370 L1070 305 L1125 305 L1160 390 L1200 390 L1200 520 L0 520Z" fill="#101b3d"/>'
+    ];
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="' + t.a + '"/><stop offset="1" stop-color="' + t.c + '"/></linearGradient><linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9b88b" stop-opacity=".35"/><stop offset="1" stop-color="' + t.c + '" stop-opacity=".9"/></linearGradient></defs><rect width="1200" height="520" fill="url(#g)"/>' + scenes[index] .replace(/SUN/g, t.b) + '<path d="M0 440 Q220 420 440 442 T880 438 T1200 440" stroke="#f2c58c" stroke-opacity=".28" stroke-width="3" fill="none"/><rect x="0" y="455" width="1200" height="65" fill="url(#w)" opacity=".6"/></svg>';
+    return 'url("data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg) + '")';
+  }
+  function setWallFallback() {
+    byId('wall-fallback').style.backgroundImage = makeSvgFallback(themeIndex);
+    byId('wall-img').className = 'wall-img';
+  }
+  function loadWallpaper() {
+    var d = taiwanNow();
+    var seed = dateKey(d) + '-' + wallCounter;
+    var img = byId('wall-img');
+    var loaded = false;
+    wallImageLoaded = false;
+    setWallFallback();
+    if (wallTimeout) { window.clearTimeout(wallTimeout); }
+    img.onload = function () {
+      loaded = true;
+      wallImageLoaded = true;
+      img.className = 'wall-img loaded';
+    };
+    img.onerror = function () {
+      if (!loaded) { setWallFallback(); }
+    };
+    wallTimeout = window.setTimeout(function () {
+      if (!loaded) { setWallFallback(); }
+    }, 10000);
+    img.src = 'https://picsum.photos/seed/kaohsiung-' + seed + '/1200/520';
+    setText('wall-title', WALL_TITLES[themeIndex]);
+    updateWallMeta();
+  }
+  function weatherDescription(code) {
+    if (code === 0) { return {icon:'☀️',text:'晴朗'}; }
+    if (code === 1) { return {icon:'🌤️',text:'晴時多雲'}; }
+    if (code === 2) { return {icon:'⛅',text:'多雲時晴'}; }
+    if (code === 3) { return {icon:'☁️',text:'陰天'}; }
+    if (code === 45 || code === 48) { return {icon:'🌫️',text:'有霧'}; }
+    if (code >= 51 && code <= 57) { return {icon:'🌦️',text:'局部飄雨'}; }
+    if (code >= 61 && code <= 67) { return {icon:'🌧️',text:'下雨'}; }
+    if (code >= 71 && code <= 77) { return {icon:'❄️',text:'降雪'}; }
+    if (code >= 80 && code <= 82) { return {icon:'🌧️',text:'陣雨'}; }
+    if (code >= 85 && code <= 86) { return {icon:'🌨️',text:'陣雪'}; }
+    if (code >= 95) { return {icon:'⛈️',text:'雷雨'}; }
+    return {icon:'⛅',text:'多雲'};
+  }
+  function setMetric(id, value, unit) {
+    byId(id).innerHTML = String(Math.round(Number(value))) + '<span class="metric-unit">' + unit + '</span>';
+  }
+  function timeFromIso(value, fallback) {
+    if (!value) { return fallback; }
+    var match = String(value).match(/T(\d{2}:\d{2})/);
+    return match ? match[1] : fallback;
+  }
+  function updateAdvice() {
+    var t = weatherData.temp;
+    var feels = weatherData.feels;
+    var rain = weatherData.rain;
+    var advice = '';
+    var comfort = '舒適';
+    if (feels <= 16 || t <= 17) {
+      advice = '早晚偏涼，外出建議加件薄外套；';
+      comfort = '偏涼';
+    } else if (feels >= 32 || t >= 33) {
+      advice = '氣溫偏高，外出請注意防曬並適時補充水分；';
+      comfort = '炎熱';
+    } else if (feels >= 29) {
+      advice = '氣溫稍熱，建議穿著透氣衣物並適時補水；';
+      comfort = '稍熱';
+    } else if (feels < 21) {
+      advice = '氣溫略涼，建議準備薄外套；';
+      comfort = '微涼';
+    } else {
+      advice = '氣溫舒適，日常外出穿著輕便即可；';
+      comfort = '舒適';
+    }
+    if (rain >= 60) { advice += '降雨機率高，外出請攜帶雨具。'; }
+    else if (rain >= 30) { advice += '午後可能有雨，建議攜帶輕便雨具。'; }
+    else { advice += '降雨機率低，適合安排戶外活動。'; }
+    setText('life-advice', advice);
+    setText('life-comfort', comfort);
+  }
+  function renderWeather() {
+    var today = weatherDescription(weatherData.code);
+    var tomorrow = weatherDescription(weatherData.tomorrowCode);
+    setText('weather-icon', today.icon);
+    setText('weather-temp', Math.round(weatherData.temp) + '°');
+    setText('weather-desc', today.text);
+    setText('weather-feels', '體感溫度 ' + Math.round(weatherData.feels) + '°C');
+    setText('weather-high', Math.round(weatherData.high) + '°');
+    setText('weather-low', Math.round(weatherData.low) + '°');
+    setMetric('weather-rain', weatherData.rain, '%');
+    setMetric('weather-humidity', weatherData.humidity, '%');
+    setMetric('weather-wind', weatherData.wind, ' km/h');
+    setText('weather-sunrise', weatherData.sunrise);
+    setText('weather-sunset', weatherData.sunset);
+    setText('tomorrow-icon', tomorrow.icon);
+    setText('tomorrow-desc', tomorrow.text);
+    setText('tomorrow-temp', Math.round(weatherData.tomorrowHigh) + '° / ' + Math.round(weatherData.tomorrowLow) + '°');
+    setText('tomorrow-rain', '降雨 ' + Math.round(weatherData.tomorrowRain) + '%');
+    setText('life-uv', weatherData.uv <= 2 ? '低 ' + Math.round(weatherData.uv) : (weatherData.uv <= 5 ? '中 ' + Math.round(weatherData.uv) : '高 ' + Math.round(weatherData.uv)));
+    updateAdvice();
+  }
+  function loadWeather() {
+    var url = 'https://api.open-meteo.com/v1/forecast?latitude=22.646&longitude=120.312&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max&forecast_days=2&timezone=Asia%2FTaipei&temperature_unit=celsius&wind_speed_unit=kmh';
+    var xhr = new XMLHttpRequest();
+    xhr.open('GET', url, true);
+    xhr.timeout = 12000;
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState === 4) {
+        if (xhr.status >= 200 && xhr.status < 300) {
+          try {
+            var data = JSON.parse(xhr.responseText);
+            if (data && data.current && data.daily && data.daily.time && data.daily.time.length >= 2) {
+              var cur = data.current;
+              var day = data.daily;
+              weatherData.temp = (cur.temperature_2m !== null && typeof cur.temperature_2m !== 'undefined') ? cur.temperature_2m : weatherData.temp;
+              weatherData.feels = (cur.apparent_temperature !== null && typeof cur.apparent_temperature !== 'undefined') ? cur.apparent_temperature : weatherData.feels;
+              weatherData.humidity = (cur.relative_humidity_2m !== null && typeof cur.relative_humidity_2m !== 'undefined') ? cur.relative_humidity_2m : weatherData.humidity;
+              weatherData.wind = (cur.wind_speed_10m !== null && typeof cur.wind_speed_10m !== 'undefined') ? cur.wind_speed_10m : weatherData.wind;
+              weatherData.code = (typeof cur.weather_code !== 'undefined') ? cur.weather_code : weatherData.code;
+              weatherData.high = (day.temperature_2m_max && day.temperature_2m_max[0] !== null) ? day.temperature_2m_max[0] : weatherData.high;
+              weatherData.low = (day.temperature_2m_min && day.temperature_2m_min[0] !== null) ? day.temperature_2m_min[0] : weatherData.low;
+              weatherData.rain = (day.precipitation_probability_max && day.precipitation_probability_max[0] !== null) ? day.precipitation_probability_max[0] : weatherData.rain;
+              weatherData.sunrise = timeFromIso(day.sunrise ? day.sunrise[0] : '', weatherData.sunrise);
+              weatherData.sunset = timeFromIso(day.sunset ? day.sunset[0] : '', weatherData.sunset);
+              weatherData.tomorrowCode = day.weather_code ? day.weather_code[1] : weatherData.tomorrowCode;
+              weatherData.tomorrowHigh = day.temperature_2m_max ? day.temperature_2m_max[1] : weatherData.tomorrowHigh;
+              weatherData.tomorrowLow = day.temperature_2m_min ? day.temperature_2m_min[1] : weatherData.tomorrowLow;
+              weatherData.tomorrowRain = day.precipitation_probability_max ? day.precipitation_probability_max[1] : weatherData.tomorrowRain;
+              weatherData.uv = (day.uv_index_max && day.uv_index_max[0] !== null) ? day.uv_index_max[0] : weatherData.uv;
+              setText('weather-status', '即時預報');
+              renderWeather();
+            } else {
+              setText('weather-status', '離線預設資料');
+            }
+          } catch (e) {
+            setText('weather-status', '離線預設資料');
+          }
+        } else {
+          setText('weather-status', '離線預設資料');
+        }
+      }
+    };
+    xhr.onerror = function () { setText('weather-status', '離線預設資料'); };
+    xhr.ontimeout = function () { setText('weather-status', '離線預設資料'); };
+    try { xhr.send(null); } catch (e) { setText('weather-status', '離線預設資料'); }
+  }
+  function lunarForDate(y, m, d) {
+    if (typeof Solar === 'undefined') { return null; }
+    try { return Solar.fromYmd(y, m, d).getLunar(); }
+    catch (e) { return null; }
+  }
+  function lunarDayText(y, m, d) {
+    var lunar = lunarForDate(y, m, d);
+    if (!lunar) { return '農曆載入中'; }
     try {
-      if (typeof Solar === 'undefined') { return result; }
-      var solar = Solar.fromYmd(y, m, d);
-      var lunar = solar.getLunar();
-      var monthName = lunar.getMonthInChinese();
-      var dayName = lunar.getDayInChinese();
-      var monthLabel = monthName + '月';
-      if (lunar.getMonth() < 0) { monthLabel = '閏' + monthLabel; }
-      result.lunar = '農曆 ' + monthLabel + dayName;
-      var current = lunar.getCurrentJieQi();
-      if (current) {
-        result.term = '今日節氣・' + current.getName();
-        result.nextTerm = '今日適逢「' + current.getName() + '」';
-      } else {
-        var next = lunar.getNextJieQi(true);
-        var prev = lunar.getPrevJieQi(true);
-        var nextText = next ? next.getName() + '（' + shortDate(next.getSolar()) + '）' : '資料暫缺';
-        var prevText = prev ? prev.getName() : '資料暫缺';
-        result.term = '節氣・' + prevText + ' → ' + nextText;
-        result.nextTerm = '前一節氣：' + prevText + '；下一節氣：' + nextText;
-      }
-    } catch (e) { }
-    return result;
+      var term = lunar.getJieQi();
+      if (term) { return term; }
+      return lunar.getMonthInChinese() + lunar.getDayInChinese();
+    } catch (e) { return '農曆資料'; }
   }
-  function buildCalendar(y, m, today) {
-    var title = y + ' 年 ' + m + ' 月';
-    setText('monthTitle', title);
-    var grid = document.getElementById('calendarGrid');
-    while (grid.firstChild) { grid.removeChild(grid.firstChild); }
-    var firstDay = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();
-    var daysInMonth = new Date(Date.UTC(y, m, 0)).getUTCDate();
-    var total = Math.ceil((firstDay + daysInMonth) / 7) * 7;
+  function fitCalendarRows() {
+    var table = byId('calendar-table');
+    var head = table ? table.getElementsByTagName('thead')[0] : null;
+    var body = byId('calendar-body');
+    if (!table || !head || !body) { return; }
+    var rows = body.getElementsByTagName('tr');
+    var tableHeight = table.getBoundingClientRect().height;
+    var headHeight = head.getBoundingClientRect().height;
+    var rowHeight = Math.floor((tableHeight - headHeight - 14) / 6);
+    if (rowHeight < 30) { rowHeight = 30; }
     var i;
-    for (i = 0; i < total; i++) {
-      var cell = document.createElement('div');
-      cell.className = 'day-cell';
-      var n = i - firstDay + 1;
-      if (n < 1 || n > daysInMonth) {
-        cell.className += ' empty';
-        cell.textContent = ' ';
+    for (i = 0; i < rows.length; i++) { rows[i].style.height = rowHeight + 'px'; }
+  }
+  function renderCalendar(now) {
+    var y = now.getFullYear();
+    var m = now.getMonth() + 1;
+    var today = now.getDate();
+    var first = new Date(y, m - 1, 1).getDay();
+    var days = new Date(y, m, 0).getDate();
+    var cells = '';
+    var i;
+    setText('month-title', y + ' 年 ' + m + ' 月');
+    byId('month-tag').innerHTML = '星期日為每週起始<br>今日：' + m + ' 月 ' + today + ' 日';
+    for (i = 0; i < 42; i++) {
+      if (i % 7 === 0) { cells += '<tr>'; }
+      var day = i - first + 1;
+      if (day < 1 || day > days) {
+        cells += '<td class="empty"></td>';
       } else {
-        cell.textContent = String(n);
-        if (i % 7 === 0) { cell.className += ' sunday'; }
-        if (i % 7 === 6) { cell.className += ' saturday'; }
-        if (n === today) { cell.className += ' today'; }
+        var cl = [];
+        if (i % 7 === 0 || i % 7 === 6) { cl.push('weekend'); }
+        if (day === today) { cl.push('today'); }
+        var lunarText = lunarDayText(y, m, day);
+        if (lunarText !== '—' && lunarText !== '農曆資料' && lunarText.indexOf('農曆') !== 0) {
+          if (lunarText.length <= 3 && lunarText !== '') { cl.push('term'); }
+        }
+        cells += '<td class="' + cl.join(' ') + '"><div class="day">' + day + '</div><div class="lunar">' + lunarText + '</div></td>';
       }
-      grid.appendChild(cell);
+      if (i % 7 === 6) { cells += '</tr>'; }
+    }
+    byId('calendar-body').innerHTML = cells;
+    fitCalendarRows();
+  }
+  function renderDate(now) {
+    var y = now.getFullYear();
+    var m = now.getMonth() + 1;
+    var d = now.getDate();
+    var dayName = weekNames[now.getDay()];
+    var hour = now.getHours();
+    var ampm = hour >= 12 ? '下午' : '上午';
+    var hour12 = hour % 12;
+    if (hour12 === 0) { hour12 = 12; }
+    setText('clock-time', pad2(hour12) + ':' + pad2(now.getMinutes()));
+    setText('clock-ampm', ampm);
+    setText('date-line', y + ' 年 ' + m + ' 月 ' + d + ' 日　星期' + dayName);
+    var tomorrowDate = new Date(now.getTime() + 86400000);
+    setText('tomorrow-title', '明日天氣預報　・　' + (tomorrowDate.getMonth() + 1) + ' 月 ' + tomorrowDate.getDate() + ' 日（星期' + weekNames[tomorrowDate.getDay()] + '）');
+    if (typeof Solar !== 'undefined') {
+      try {
+        var lunar = lunarForDate(y, m, d);
+        if (lunar) {
+          var yearName = '';
+          try { yearName = lunar.getYearInGanZhi(); } catch (e1) { yearName = lunar.getYearInChinese(); }
+          setText('lunar-line', '農曆 ' + yearName + '年' + lunar.getMonthInChinese() + lunar.getDayInChinese());
+          var currentTerm = lunar.getJieQi();
+          var nextTerm = lunar.getNextJieQi();
+          if (currentTerm) {
+            setText('solar-line', '今日節氣：' + currentTerm);
+          } else if (nextTerm && nextTerm.getSolar) {
+            var solar = nextTerm.getSolar();
+            setText('solar-line', '下一節氣：' + nextTerm.getName() + '（' + (solar.getMonth()) + ' 月 ' + solar.getDay() + ' 日）');
+          } else {
+            setText('solar-line', '二十四節氣資料已載入');
+          }
+        }
+      } catch (e2) {
+        setText('lunar-line', '農曆資料暫不可用');
+        setText('solar-line', '節氣資料暫不可用');
+      }
     }
   }
   function updateClockAndCalendar() {
-    var d = taiwanDate();
-    var y = d.getUTCFullYear();
-    var m = d.getUTCMonth() + 1;
-    var day = d.getUTCDate();
-    var hour = d.getUTCHours();
-    var minute = d.getUTCMinutes();
-    var second = d.getUTCSeconds();
-    var h12 = hour % 12;
-    if (h12 === 0) { h12 = 12; }
-    setText('clockPeriod', hour >= 12 ? '下午' : '上午');
-    setText('clockTime', pad(h12) + ':' + pad(minute));
-    setText('clockSeconds', ':' + pad(second));
-    setText('dateLine', y + ' 年 ' + m + ' 月 ' + day + ' 日・' + WEEKDAYS[d.getUTCDay()]);
-    setText('todayDate', y + ' 年 ' + m + ' 月 ' + day + ' 日');
-    var dayOfYear = Math.floor((Date.UTC(y, m - 1, day) - Date.UTC(y, 0, 0)) / 86400000);
-    document.body.className = 'theme' + (dayOfYear % 7);
-    var key = dateKey(y, m, day);
+    var now = taiwanNow();
+    var key = dateKey(now);
+    renderDate(now);
     if (key !== lastDateKey) {
       lastDateKey = key;
-      buildCalendar(y, m, day);
-      var lunarInfo = getLunarInfo(y, m, day);
-      setText('lunarDate', lunarInfo.lunar);
-      setText('solarTerm', lunarInfo.term);
-      setText('todayLunar', lunarInfo.lunar);
-      setText('todaySolarTerm', lunarInfo.nextTerm);
+      renderCalendar(now);
+      wallCounter = 0;
+      loadWallpaper();
+    }
+    var tKey = dailyThemeKey(now);
+    if (tKey !== lastThemeDay) {
+      lastThemeDay = tKey;
+      applyTheme(themeFromDay(now));
+      loadWallpaper();
     }
   }
-  function weatherInfo(code) {
-    if (code === 0) return ['☀️','晴朗'];
-    if (code === 1) return ['🌤️','大致晴朗'];
-    if (code === 2) return ['⛅','局部多雲'];
-    if (code === 3) return ['☁️','陰天'];
-    if (code === 45 || code === 48) return ['🌫️','有霧'];
-    if (code >= 51 && code <= 57) return ['🌦️','毛毛雨'];
-    if (code >= 61 && code <= 67) return ['🌧️','下雨'];
-    if (code >= 71 && code <= 77) return ['❄️','降雪'];
-    if (code >= 80 && code <= 82) return ['🌧️','短暫陣雨'];
-    if (code >= 85 && code <= 86) return ['🌨️','陣雪'];
-    if (code >= 95) return ['⛈️','雷雨'];
-    return ['🌤️','天氣變化'];
+  function waitForLunar(attempt) {
+    if (typeof Solar !== 'undefined') {
+      var now = taiwanNow();
+      renderDate(now);
+      renderCalendar(now);
+      return;
+    }
+    if (attempt < 40) {
+      window.setTimeout(function () { waitForLunar(attempt + 1); }, 250);
+    } else {
+      setText('lunar-line', '農曆資料暫不可用');
+      setText('solar-line', '請確認網路後重新整理');
+      renderCalendar(taiwanNow());
+    }
   }
-  function formatTime(value) {
-    if (!value) { return '--:--'; }
-    var parts = value.split('T');
-    var time = parts.length > 1 ? parts[1] : parts[0];
-    var hm = time.split(':');
-    if (hm.length < 2) { return '--:--'; }
-    return pad(parseInt(hm[0], 10)) + ':' + hm[1];
-  }
-  function loadWeather() {
-    var xhr = new XMLHttpRequest();
-    setText('weatherUpdated', '正在更新天氣資料…');
-    xhr.open('GET', API_URL, true);
-    xhr.timeout = 18000;
-    xhr.onreadystatechange = function () {
-      if (xhr.readyState !== 4) { return; }
-      if (xhr.status >= 200 && xhr.status < 300) {
-        try {
-          var data = JSON.parse(xhr.responseText);
-          var current = data.current;
-          var daily = data.daily;
-          var info = weatherInfo(current.weather_code);
-          setText('weatherIcon', info[0]);
-          setText('weatherText', info[1]);
-          setText('temperature', Math.round(current.temperature_2m));
-          setText('feelsLike', '體感溫度 ' + Math.round(current.apparent_temperature) + '°C');
-          setText('highlow', '今日最高 ' + Math.round(daily.temperature_2m_max[0]) + '°C　最低 ' + Math.round(daily.temperature_2m_min[0]) + '°C');
-          var rain = daily.precipitation_probability_max[0];
-          setText('rainChance', (rain === null || typeof rain === 'undefined' ? '--' : Math.round(rain)) + '%');
-          setText('humidity', Math.round(current.relative_humidity_2m) + '%');
-          setText('wind', Math.round(current.wind_speed_10m) + ' km/h');
-          var rise = formatTime(daily.sunrise[0]);
-          var setting = formatTime(daily.sunset[0]);
-          setText('sunriseSunset', '日出 ' + rise + '・日落 ' + setting);
-          setText('sunrise', rise);
-          setText('sunset', setting);
-          var now = taiwanDate();
-          setText('weatherUpdated', '更新時間 ' + pad(now.getUTCHours()) + ':' + pad(now.getUTCMinutes()));
-          setText('systemStatus', '天氣每 30 分鐘更新・資料來源 Open-Meteo');
-        } catch (e) {
-          setText('weatherUpdated', '天氣資料格式讀取失敗');
-          setText('systemStatus', '請重新整理天氣資料');
-        }
-      } else {
-        setText('weatherUpdated', '暫時無法取得天氣，請確認網路');
-        setText('systemStatus', '天氣服務暫時無法連線');
-      }
+  function bindControls() {
+    byId('theme-button').onclick = function () {
+      applyTheme(themeIndex + 1);
+      setText('wall-title', WALL_TITLES[themeIndex]);
+      if (!wallImageLoaded) { setWallFallback(); }
     };
-    xhr.ontimeout = function () { setText('weatherUpdated', '天氣連線逾時，請稍後重試'); setText('systemStatus', '天氣服務暫時無法連線'); };
-    xhr.onerror = function () { setText('weatherUpdated', '天氣連線失敗，請確認網路'); setText('systemStatus', '天氣服務暫時無法連線'); };
-    xhr.send();
+    byId('wall-button').onclick = function () {
+      wallCounter = wallCounter + 1;
+      loadWallpaper();
+    };
   }
-  document.getElementById('refreshButton').addEventListener('click', loadWeather, false);
-  updateClockAndCalendar();
-  loadWeather();
-  window.setInterval(updateClockAndCalendar, 1000);
-  window.setInterval(loadWeather, 30 * 60 * 1000);
-  window.addEventListener('focus', function () { updateClockAndCalendar(); loadWeather(); }, false);
-})();
+  function init() {
+    var now = taiwanNow();
+    themeIndex = themeFromDay(now);
+    lastThemeDay = dailyThemeKey(now);
+    applyTheme(themeIndex);
+    setText('wall-title', WALL_TITLES[themeIndex]);
+    renderDate(now);
+    renderCalendar(now);
+    renderWeather();
+    loadWallpaper();
+    loadWeather();
+    bindControls();
+    lastDateKey = dateKey(now);
+    waitForLunar(0);
+    window.setInterval(updateClockAndCalendar, 1000);
+    window.setInterval(loadWeather, 30 * 60 * 1000);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) {
+        updateClockAndCalendar();
+        loadWeather();
+      }
+    }, false);
+    window.onorientationchange = function () {
+      window.setTimeout(function () { updateClockAndCalendar(); fitCalendarRows(); }, 250);
+    };
+    window.onresize = function () { fitCalendarRows(); };
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, false);
+  } else {
+    init();
+  }
+}());
 </script>
 </body>
 </html>

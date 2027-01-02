@@ -1,50 +1,48 @@
-# 高雄生活看板（iPad mini 2 / GitHub Pages）
+# 高雄生活資訊看板（iPad mini 2 / iOS 12.5.8）
 
-這是以使用者提供的 iPad 畫面作為版面參考、重新整理的人因友善版本。入口檔為 `index.html`，可直接部署到 GitHub Pages。
+此專案依照已確認的視覺預覽製作，目標顯示環境為 iPad mini 2 橫向 1024 × 768。建議透過 Safari「加入主畫面」方式使用。
 
-## 顯示功能
+## 功能
 
-1. 臺灣時間：固定 GMT+8，12 小時制，顯示上午／下午及秒數。
-2. 日期：繁體中文國曆年月日、星期、農曆日期及二十四節氣資訊。
-3. 高雄市三民區天氣：目前溫度、體感溫度、今日最高／最低溫、今日最高降雨機率、相對濕度、風速、日出及日落。
-4. 月曆：以繁體中文星期標示，醒目標示今日日期。
-5. 每日背景：依臺灣日期輪替七組低干擾色系；資訊卡使用深色不透明度較高的底色，確保文字清晰。
-6. 自動更新：時鐘每秒更新；天氣每 30 分鐘更新，也可手動更新；頁面重新取得焦點時會刷新。
+- 台灣時間：固定 UTC+8、12 小時制，繁體中文日期與星期。
+- 農曆日期、二十四節氣；月曆每格顯示國曆及農曆／節氣。
+- 高雄市三民區天氣：座標 22.646, 120.312，Open-Meteo，`forecast_days=2`，`timezone=Asia/Taipei`。
+- 顯示目前溫度、體感溫度、今日最高／最低溫、今日降雨機率、濕度、風速、日出日落及明日天氣。
+- 生活建議依氣溫、體感溫度及降雨機率動態調整。
+- AQI 使用固定離線參考值 35（良好），明確不是即時測站資料，不呼叫外部空品 API。
+- 紫外線優先採 Open-Meteo 的每日 UV 預報；無法取得時使用內建離線參考值。
+- 7 組深色主題，每天以台灣時間 05:00 為切換點自動輪替。
+- 每日日期種子線上風景桌布；逾時或載入失敗會顯示內建 SVG 山海插畫。
+- 右下角可手動切換「主題 1/7」及「換張桌布」。
+- 直向時顯示全螢幕旋轉提醒；橫向版面固定為單頁，禁止上下捲動。
 
-## 人因與可讀性設計
+## GitHub Pages 部署
 
-- 重要資訊（時間、溫度、日期）使用大字與高亮色，方便遠距離辨識。
-- 主要文字使用近白色，次要文字仍維持淺色；避免低對比灰字。
-- 一般標籤約 15–20 CSS px，主要數值更大；按鈕最小觸控高度約 44 CSS px。
-- 背景採每日變化的漸層色系，但所有資訊都放在深色資訊卡內，避免背景干擾閱讀。
-- 以繁體中文標示，不使用英文作為主要資訊標題。
-- 使用原生 HTML、CSS、ES5 JavaScript，不需要 Node.js、資料庫或後端伺服器。
+1. 建立 GitHub Repository（建議設為 Public）。
+2. 將本資料夾內的 `index.html`、`README.md`、`DEPLOY_STEPS.txt`、`.nojekyll` 上傳至 Repository 根目錄。
+3. 開啟 Repository 的 **Settings → Pages**。
+4. Source 選擇 **Deploy from a branch**。
+5. Branch 選擇 **main**，資料夾選擇 **/(root)**，按 Save。
+6. 部署完成後，以 iPad Safari 開啟 GitHub Pages 網址。
+7. 在 Safari 選擇「分享 → 加入主畫面」，之後由主畫面圖示開啟。
 
-## 上傳到 GitHub Pages
+## 外部資料與離線備援
 
-1. 解壓縮本 ZIP。
-2. 在 GitHub 建立 Repository，例如 `kaohsiung-dashboard`。若使用 GitHub Free，請將 Repository 設為 Public。
-3. 將 `index.html`、`README.md`、`DEPLOY_STEPS.txt` 和 `.nojekyll` 上傳到 Repository 根目錄（root），不要只上傳 ZIP。
-4. 進入 Repository 的 **Settings → Pages**。
-5. 在 **Build and deployment** 將 Source 設為 **Deploy from a branch**。
-6. Branch 選 `main`，資料夾選 `/(root)`，按 **Save**。
-7. 部署完成後，網址通常為 `https://你的GitHub帳號.github.io/kaohsiung-dashboard/`。
-8. 用 iPad mini 2 的 Safari 開啟網址，點選「分享」→「加入主畫面」。
+- 天氣：Open-Meteo Forecast API，不需 API Key。天氣 API 失敗時使用內建預設數值，狀態顯示「離線預設資料」。
+- 農曆／節氣：`lunar-javascript` 1.8.3，先由 jsDelivr 載入，失敗時改由 unpkg 載入。此資料庫需網路連線；若兩個 CDN 都無法連線，頁面仍可顯示時鐘、離線天氣、月曆國曆日期及 SVG 桌布，但農曆／節氣會顯示連線提示。
+- 桌布：Lorem Picsum。若無法載入或逾時，退回頁面內建 SVG 風景插畫。
+- AQI 35 是內建離線參考值，不代表三民區即時測量結果；此頁不呼叫空品 API。
 
-## 外部資料與網路需求
+## iOS 12.5.8 相容性與顯示
 
-- 天氣：Open-Meteo Forecast API，無需 API Key。座標約為 22.648, 120.317，作為高雄三民區代表位置；屬於區域模式預報，不是街道級實測。
-- 農曆與二十四節氣：`lunar-javascript` 1.7.7，透過 cdnjs 載入。
-- 頁面需連網才能取得天氣與載入農曆函式庫。GitHub Pages 負責託管靜態網頁，無須讓家中電腦持續開機。
-- 降雨機率顯示當日預報的最高降雨機率；大字溫度顯示目前模式溫度。
+- 主程式使用 ES5 語法（`var`、一般 `function`），不使用 `let`、`const`、箭頭函式、可選鏈或模板字串。
+- 主要雙欄結構使用 HTML table 與 `table-layout: fixed`；不使用 CSS Grid 或 Flexbox。
+- 設定 `100vh`、固定定位及 `overflow: hidden`。已在 Chromium 以 1024 × 768 視窗模擬，確認文件高度不超過視窗且沒有上下捲動；此模擬不能取代實體 iPad 驗收。
+- iOS Safari 的網址列／工具列可能影響瀏覽器模式的可視高度，因此建議加入主畫面後使用。
+- 網頁無法強制作業系統鎖定方向；直向時會顯示旋轉提示。
+- 建議 iPad 時區設為「台北」、啟用自動日期與時間並接上電源。
 
-## iPad mini 2 使用建議
+## 更新頻率
 
-- 優先使用橫向顯示；直向也有自適應排版。
-- 建議連接電源，並依使用情境調整 iPad 的自動鎖定時間。
-- iOS 12.5.8 Safari 較舊，已避免使用現代前端框架及較新的 JavaScript 語法；仍建議上線後在實機測試。
-- 更新版本後如仍顯示舊畫面，請在 Safari 重新載入；必要時關閉分頁再重新開啟。
-
-## 隱私
-
-網站為公開網頁。請勿在 Repository 放入密碼、個人資料或其他敏感資訊。本看板不要求使用者登入或輸入個人資料。
+- 時鐘：每秒更新。
+- 天氣：每 30 分鐘更新；重新切回頁面時也會更新。
